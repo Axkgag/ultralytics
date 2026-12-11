@@ -1,0 +1,12 @@
+# Held-out real domain: elevator_button_recog_v1_voc (Roboflow VOC export, 416x416).
+# Verified by md5: 0 of these images appear in the mixed training set or its val split.
+path: /mnt/yihao/codes/buttonDet/datasets
+train:
+  - elevator_button_recog_v1_voc/yolo/images/train
+val:
+  - elevator_button_recog_v1_voc/yolo/images/val
+  - elevator_button_recog_v1_voc/yolo/images/test
+elevator: true
+names:
+  0: floor
+  1: other

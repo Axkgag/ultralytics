@@ -1,0 +1,14 @@
+# Pooled held-out real domains (2688 machine-unseen images available, this pool is used for evaluation only).
+path: /mnt/yihao/codes/buttonDet/datasets
+train:
+  - elevator_button_recog_v1_voc/yolo/images/train
+val:
+  - elevator_button_recog_v1_voc/yolo/images/val
+  - elevator_button_recog_v1_voc/yolo/images/test
+  - u2v2_1201/yolo/images/train
+  - elevator_button_v2_voc/yolo/images/val
+  - elevator_button_v2_voc/yolo/images/test
+elevator: true
+names:
+  0: floor
+  1: other

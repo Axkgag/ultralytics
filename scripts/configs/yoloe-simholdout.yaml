@@ -1,0 +1,11 @@
+# Synthetic hold-out: floor_ds_full, evaluated with a prompt bank built from prod_v25_10k (a different batch).
+# Used to test floor identities that exist only in the synthetic domain (22F-60F, L*, PH*, MZ).
+path: /mnt/yihao/codes/buttonDet/datasets
+train:
+  - floor_ds_full/yolo/images/train
+val:
+  - floor_ds_full/yolo/images/train
+elevator: true
+names:
+  0: floor
+  1: other

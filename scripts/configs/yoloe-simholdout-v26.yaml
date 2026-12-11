@@ -1,0 +1,11 @@
+# Genuine synthetic hold-out: prod_v26_eval (generator v26, 3 shards, 2646 images).
+# None of these images or scenes appear in the mixed training set (which uses floor_ds_full + prod_v25_10k).
+path: /mnt/yihao/codes/buttonDet/datasets
+train:
+  - prod_v26_eval/yolo/images/train
+val:
+  - prod_v26_eval/yolo/images/train
+elevator: true
+names:
+  0: floor
+  1: other

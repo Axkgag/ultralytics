@@ -43,6 +43,7 @@ visual_prompt_fail_cases: False # (bool) paired YOLOE: save categorized exhausti
 visual_prompt_fail_conf: 0.25 # (float) paired YOLOE: confidence threshold for fail-case rendering
 visual_prompt_fail_iou: 0.5 # (float) paired YOLOE: IoU threshold for fail-case matching
 visual_prompt_fail_max: 200 # (int) paired YOLOE: maximum rendered failures per category
+text_prompt_stage1: False # (bool) text-prompt YOLOE: freeze everything except the RepRTA text adapter
 multi_scale: 0.0 # (float) multi-scale range as a fraction of imgsz; sizes are rounded to stride multiples
 compile: False # (bool | str) enable torch.compile() backend='inductor'; True="default", False=off, or "default|reduce-overhead|max-autotune-no-cudagraphs"
 channels_last: # (bool, optional) auto-enable for CUDA training on PyTorch 1.11+ and supported x86 CPU inference

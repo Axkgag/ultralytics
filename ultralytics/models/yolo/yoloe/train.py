@@ -341,3 +341,57 @@ class YOLOEPairedVPTrainer(YOLOETrainer):
         return YOLOEPairedValidator(
             self.test_loader, save_dir=self.save_dir, args=copy(self.args), _callbacks=self.callbacks
         )
+
+
+class YOLOETextButtonTrainer(YOLOETrainer):
+    """Fine-tune a detection-only YOLOE model with one fixed text prompt per class.
+
+    Unlike the visual-prompt trainers, every image in a batch is classified against the same set of text prompts, so the
+    prompt embeddings are computed once and broadcast to the batch.
+    """
+
+    def __init__(self, cfg=DEFAULT_CFG, overrides: dict | None = None, _callbacks: dict | None = None):
+        """Keep floor glyphs readable and avoid a high bias learning rate during warmup."""
+        overrides = {"fliplr": 0.0, "flipud": 0.0, "warmup_bias_lr": 0.0, **(overrides or {})}
+        super().__init__(cfg, overrides, _callbacks)
+
+    def build_dataset(self, img_path: str, mode: str = "train", batch: int | None = None):
+        """Preserve global class indices to match the fixed text embedding order."""
+        return DetectionTrainer.build_dataset(self, img_path, mode, batch)
+
+    def get_model(self, cfg=None, weights=None, verbose: bool = True):
+        """Build the detector with exactly one prompt per class instead of the 80-prompt default."""
+        model = YOLOEModel(
+            cfg["yaml_file"] if isinstance(cfg, dict) else cfg,
+            ch=self.data["channels"],
+            nc=len(self.data["names"]),
+            verbose=verbose and RANK == -1,
+        )
+        if weights:
+            model.load(weights)
+        return model
+
+    def set_model_attributes(self):
+        """Cache the CLIP text embeddings, expose them as the prompt state, and freeze for stage 1 if asked."""
+        super().set_model_attributes()
+        names = [str(self.data["names"][i]) for i in range(len(self.data["names"]))]
+        self.text_feats = self.model.get_text_pe(names, without_reprta=True).detach().clone()
+        self.model.set_classes(names, self.text_feats)
+        LOGGER.info(
+            f"Text prompts: {len(names)} classes, embeddings {tuple(self.text_feats.shape)}, first names {names[:6]}"
+        )
+        if self.args.text_prompt_stage1 and self.args.freeze is None:
+            head_idx = len(self.model.model) - 1
+            head = self.model.model[head_idx]
+            keep = ("reprta", "cv4", "one2one_cv4")  # adapt both contrastive heads used by YOLOE-26
+            self.args.freeze = [
+                *range(head_idx),
+                *(f"{head_idx}.{name}" for name, _ in head.named_children() if name not in keep),
+            ]
+            LOGGER.info(f"Text-prompt stage 1: freezing all parameters except {keep}.")
+
+    def preprocess_batch(self, batch: dict) -> dict:
+        """Attach the fixed prompt embeddings to every image so the loss can classify against them."""
+        batch = super().preprocess_batch(batch)
+        batch["txt_feats"] = self.text_feats.to(batch["img"].device).expand(len(batch["img"]), -1, -1)
+        return batch

@@ -1,0 +1,10 @@
+# Held-out real domain: u2v2_1201 (robot captures, 640x400). Verified unseen by md5.
+path: /mnt/yihao/codes/buttonDet/datasets
+train:
+  - u2v2_1201/yolo/images/train
+val:
+  - u2v2_1201/yolo/images/train
+elevator: true
+names:
+  0: floor
+  1: other

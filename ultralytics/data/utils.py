@@ -372,19 +372,11 @@ def verify_image_label(args: tuple) -> list:
                     assert np.equal(attrs, attrs.astype(int)).all(), "elevator attributes must be integers"
                     slot1, slot2, light, light_valid = attrs.astype(int).T
                     assert ((0 <= slot1) & (slot1 <= 4)).all(), "slot1 labels must be in 0-4"
-                    assert ((0 <= slot2) & (slot2 <= 10)).all(), "slot2 labels must be in 0-10"
+                    assert ((0 <= slot2) & (slot2 <= 255)).all(), "slot2 labels must be in 0-255"
                     assert np.isin(light, (0, 1)).all(), "light labels must be 0 or 1"
                     assert np.isin(light_valid, (0, 1)).all(), "light_valid labels must be 0 or 1"
                     floor = lb[:, 0].astype(int) == 0
-                    legal = (
-                        ((slot1 == 0) & (2 <= slot2) & (slot2 <= 10))
-                        | ((slot1 == 1) & np.isin(slot2, (2, 3)))
-                        | ((slot1 == 2) & (slot2 == 0))
-                        | ((slot1 == 3) & (1 <= slot2) & (slot2 <= 10))
-                        | ((slot1 == 4) & np.isin(slot2, (1, 2)))
-                    )
-                    assert (legal | ~floor).all(), "floor labels contain an unsupported slot1/slot2 combination"
-                    assert (((slot1 == 0) & (slot2 == 0)) | floor).all(), "other labels require slot1=slot2=0"
+                    assert (((slot1 == 0) & (slot2 == 0)) == ~floor).all(), "slot pair (0, 0) is reserved for non-floor labels"
                 _, i = np.unique(lb, axis=0, return_index=True)
                 if len(i) < nl:  # duplicate row check
                     lb = lb[i]  # remove duplicates

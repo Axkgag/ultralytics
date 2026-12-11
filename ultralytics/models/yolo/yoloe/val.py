@@ -251,8 +251,8 @@ class YOLOEPairedValidator(DetectionValidator):
             raise FileNotFoundError(f"Visual prompt bank does not exist: {path}")
         bank = YAML.load(path)
         prompts = bank.get("prompts", [])
-        if len(prompts) != 24:
-            raise ValueError(f"All-query validation requires 24 prompts, found {len(prompts)} in {path}")
+        if not prompts:
+            raise ValueError(f"All-query validation requires at least one prompt in {path}")
         self.prompt_specs = []
         for prompt in prompts:
             image = path.parent / prompt["image"]

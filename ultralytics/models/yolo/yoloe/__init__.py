@@ -6,6 +6,7 @@ from .train import (
     YOLOEPETrainer,
     YOLOEPairedVPTrainer,
     YOLOETrainer,
+    YOLOETextButtonTrainer,
     YOLOETrainerFromScratch,
     YOLOEVPTrainer,
 )
@@ -23,6 +24,7 @@ __all__ = [
     "YOLOESegTrainerFromScratch",
     "YOLOESegVPTrainer",
     "YOLOESegValidator",
+    "YOLOETextButtonTrainer",
     "YOLOETrainer",
     "YOLOETrainerFromScratch",
     "YOLOEVPDetectPredictor",

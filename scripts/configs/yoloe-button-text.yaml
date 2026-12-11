@@ -1,0 +1,32 @@
+# Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
+
+# Text-prompt dataset: one class per canonical floor name (no visual prompt, no slot columns).
+path: /mnt/yihao/codes/buttonDet/datasets/text24
+train: images/train
+val: images/val
+
+names:
+  0: '-2'
+  1: '-1'
+  2: 'G'
+  3: '1'
+  4: '2'
+  5: '3'
+  6: '4'
+  7: '5'
+  8: '6'
+  9: '7'
+  10: '8'
+  11: '9'
+  12: '10'
+  13: '11'
+  14: '12'
+  15: '13'
+  16: '14'
+  17: '15'
+  18: '16'
+  19: '17'
+  20: '18'
+  21: '19'
+  22: '20'
+  23: '21'
